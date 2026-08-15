@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+*.xlsx
+!data/*.xlsx
+.DS_Store
+.idea/
+.vscode/

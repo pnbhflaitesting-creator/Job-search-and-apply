@@ -1,0 +1,34 @@
+{
+  "_meta": {
+    "description": "Skill vocabulary used to extract skills from resumes and job descriptions and to compute skill-overlap in the relevancy score. Longer/multi-word terms are listed before their shorter roots so the more specific match is found first."
+  },
+  "skills": [
+    "machine learning", "deep learning", "natural language processing", "nlp",
+    "computer vision", "generative ai", "large language models", "llm",
+    "data science", "data analysis", "data engineering", "data visualization",
+    "business intelligence", "power bi", "tableau", "looker", "qlik",
+    "python", "java", "javascript", "typescript", "golang", "rust", "scala",
+    "kotlin", "swift", "c++", "c#", "ruby", "php", "matlab", "rstudio",
+    "react", "react native", "angular", "vue", "next.js", "node.js", "express",
+    "django", "flask", "fastapi", "spring boot", "spring", ".net", "rails",
+    "html", "css", "tailwind", "redux", "graphql", "rest api", "grpc",
+    "sql", "postgresql", "mysql", "mongodb", "redis", "cassandra", "dynamodb",
+    "elasticsearch", "snowflake", "bigquery", "redshift", "databricks",
+    "spark", "hadoop", "kafka", "airflow", "dbt", "etl", "data warehouse",
+    "aws", "azure", "gcp", "google cloud", "kubernetes", "docker", "terraform",
+    "ansible", "jenkins", "ci/cd", "devops", "linux", "microservices",
+    "serverless", "lambda", "cloud computing", "site reliability",
+    "pytorch", "tensorflow", "keras", "scikit-learn", "pandas", "numpy",
+    "hugging face", "langchain", "openai", "mlops", "feature engineering",
+    "product management", "product strategy", "roadmap", "agile", "scrum",
+    "jira", "stakeholder management", "user research", "a/b testing",
+    "figma", "ux design", "ui design", "wireframing", "prototyping",
+    "digital marketing", "seo", "sem", "content marketing", "google analytics",
+    "salesforce", "sap", "excel", "vba", "financial modeling", "accounting",
+    "project management", "communication", "leadership", "problem solving",
+    "cybersecurity", "penetration testing", "network security", "iam",
+    "blockchain", "solidity", "web3", "smart contracts",
+    "android", "ios", "flutter", "mobile development",
+    "qa", "test automation", "selenium", "cypress", "playwright", "junit"
+  ]
+}

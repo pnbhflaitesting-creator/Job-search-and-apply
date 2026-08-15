@@ -1,0 +1,148 @@
+{
+  "_meta": {
+    "description": "Bundled sample job postings, used as a fallback when live sources are unreachable (offline / sandboxed networks). Illustrative data — apply_url points at each company's real careers page so links still work, but treat the roles themselves as samples, not live openings.",
+    "as_of": "2026-08"
+  },
+  "jobs": [
+    {
+      "title": "Senior Software Engineer", "company": "Stripe", "company_type": "startup",
+      "location": "Remote (US)", "remote": true, "salary": "USD 180,000–240,000 / yr", "salary_min": 180000,
+      "tags": ["python", "go", "distributed systems", "backend"],
+      "apply_url": "https://stripe.com/jobs/search",
+      "description": "Build and scale payment infrastructure. Strong backend experience with Python or Go, distributed systems, and API design. 5+ years of experience."
+    },
+    {
+      "title": "Backend Engineer", "company": "Deloitte", "company_type": "big4",
+      "location": "Bengaluru, India", "remote": false, "salary": "INR 18–28 LPA", "salary_min": 1800000,
+      "tags": ["java", "spring boot", "microservices", "aws"],
+      "apply_url": "https://apply.deloitte.com/careers",
+      "description": "Join our engineering consulting practice building enterprise microservices in Java and Spring Boot on AWS. 4+ years of experience with cloud and REST APIs."
+    },
+    {
+      "title": "Data Scientist", "company": "KPMG", "company_type": "big4",
+      "location": "Gurugram, India", "remote": false, "salary": "INR 16–24 LPA", "salary_min": 1600000,
+      "tags": ["machine learning", "python", "sql", "data science"],
+      "apply_url": "https://home.kpmg/xx/en/home/careers.html",
+      "description": "Deliver machine learning and analytics solutions for clients. Python, SQL, scikit-learn, and strong statistics. 3+ years of experience in data science."
+    },
+    {
+      "title": "Machine Learning Engineer", "company": "Google", "company_type": "bigtech",
+      "location": "Hyderabad, India", "remote": false, "salary": "INR 35–60 LPA", "salary_min": 3500000,
+      "tags": ["machine learning", "pytorch", "tensorflow", "python", "mlops"],
+      "apply_url": "https://www.google.com/about/careers/applications/jobs/results/",
+      "description": "Design and ship ML systems at scale. Deep learning with PyTorch or TensorFlow, MLOps, and production Python. 5+ years of experience."
+    },
+    {
+      "title": "Data Analyst", "company": "Amazon", "company_type": "bigtech",
+      "location": "Remote (India)", "remote": true, "salary": "INR 12–20 LPA", "salary_min": 1200000,
+      "tags": ["sql", "python", "tableau", "data analysis"],
+      "apply_url": "https://www.amazon.jobs/en/",
+      "description": "Turn operational data into insight. SQL, Python, Tableau or QuickSight, and strong business communication. 2+ years of experience."
+    },
+    {
+      "title": "Full Stack Developer", "company": "Razorpay", "company_type": "startup",
+      "location": "Bengaluru, India", "remote": false, "salary": "INR 20–35 LPA", "salary_min": 2000000,
+      "tags": ["react", "node.js", "typescript", "postgresql"],
+      "apply_url": "https://razorpay.com/jobs/",
+      "description": "Own features end to end across a React and Node.js stack with PostgreSQL. Fast-moving fintech startup. 3+ years of experience."
+    },
+    {
+      "title": "Frontend Engineer", "company": "Atlassian", "company_type": "bigtech",
+      "location": "Remote (Global)", "remote": true, "salary": "USD 120,000–170,000 / yr", "salary_min": 120000,
+      "tags": ["react", "typescript", "redux", "css"],
+      "apply_url": "https://www.atlassian.com/company/careers/all-jobs",
+      "description": "Craft delightful web experiences in React and TypeScript. Accessibility, performance, and design-system work. 4+ years of experience."
+    },
+    {
+      "title": "DevOps Engineer", "company": "PwC", "company_type": "big4",
+      "location": "Mumbai, India", "remote": false, "salary": "INR 14–22 LPA", "salary_min": 1400000,
+      "tags": ["kubernetes", "terraform", "aws", "ci/cd", "devops"],
+      "apply_url": "https://www.pwc.com/gx/en/careers.html",
+      "description": "Automate cloud infrastructure with Terraform and Kubernetes on AWS. Build CI/CD pipelines. 4+ years of experience in DevOps."
+    },
+    {
+      "title": "Product Manager", "company": "Swiggy", "company_type": "startup",
+      "location": "Bengaluru, India", "remote": false, "salary": "INR 30–45 LPA", "salary_min": 3000000,
+      "tags": ["product management", "roadmap", "agile", "a/b testing"],
+      "apply_url": "https://careers.swiggy.com/",
+      "description": "Own the roadmap for a consumer product used by millions. Data-driven, agile, strong stakeholder management. 5+ years of experience."
+    },
+    {
+      "title": "Senior Data Engineer", "company": "EY", "company_type": "big4",
+      "location": "Bengaluru, India", "remote": false, "salary": "INR 20–30 LPA", "salary_min": 2000000,
+      "tags": ["spark", "airflow", "snowflake", "python", "etl"],
+      "apply_url": "https://www.ey.com/en_in/careers",
+      "description": "Build large-scale data pipelines with Spark, Airflow and Snowflake. Strong Python and SQL. 5+ years of experience in data engineering."
+    },
+    {
+      "title": "Backend Engineer (Python)", "company": "Zerodha", "company_type": "startup",
+      "location": "Bengaluru, India", "remote": false, "salary": "INR 18–30 LPA", "salary_min": 1800000,
+      "tags": ["python", "flask", "postgresql", "redis"],
+      "apply_url": "https://zerodha.com/careers/",
+      "description": "Build reliable trading systems in Python with Flask, PostgreSQL and Redis. Bootstrapped, profitable fintech. 3+ years of experience."
+    },
+    {
+      "title": "Cloud Solutions Architect", "company": "Microsoft", "company_type": "bigtech",
+      "location": "Remote (India)", "remote": true, "salary": "INR 40–70 LPA", "salary_min": 4000000,
+      "tags": ["azure", "kubernetes", "microservices", "cloud computing"],
+      "apply_url": "https://careers.microsoft.com/",
+      "description": "Architect cloud solutions on Azure for enterprise customers. Kubernetes, microservices, and strong customer communication. 7+ years of experience."
+    },
+    {
+      "title": "NLP Engineer", "company": "Hugging Face", "company_type": "startup",
+      "location": "Remote (Global)", "remote": true, "salary": "USD 140,000–200,000 / yr", "salary_min": 140000,
+      "tags": ["nlp", "large language models", "pytorch", "python", "hugging face"],
+      "apply_url": "https://apply.workable.com/huggingface/",
+      "description": "Work on open-source LLMs and NLP tooling. PyTorch, transformers, and research-to-production. 4+ years of experience with machine learning."
+    },
+    {
+      "title": "Business Analyst", "company": "Accenture", "company_type": "enterprise",
+      "location": "Pune, India", "remote": false, "salary": "INR 10–16 LPA", "salary_min": 1000000,
+      "tags": ["sql", "power bi", "excel", "stakeholder management"],
+      "apply_url": "https://www.accenture.com/in-en/careers",
+      "description": "Bridge business and technology. Requirements gathering, SQL, Power BI dashboards, and stakeholder management. 3+ years of experience."
+    },
+    {
+      "title": "Site Reliability Engineer", "company": "Netflix", "company_type": "bigtech",
+      "location": "Remote (US)", "remote": true, "salary": "USD 200,000–300,000 / yr", "salary_min": 200000,
+      "tags": ["site reliability", "kubernetes", "linux", "python", "aws"],
+      "apply_url": "https://jobs.netflix.com/",
+      "description": "Keep global streaming reliable. SRE practices, Kubernetes, Linux, and automation in Python or Go. 5+ years of experience."
+    },
+    {
+      "title": "Android Developer", "company": "PhonePe", "company_type": "startup",
+      "location": "Bengaluru, India", "remote": false, "salary": "INR 20–34 LPA", "salary_min": 2000000,
+      "tags": ["android", "kotlin", "mobile development"],
+      "apply_url": "https://www.phonepe.com/careers/",
+      "description": "Build a payments app used by hundreds of millions. Kotlin, Android SDK, and performance. 4+ years of experience in mobile development."
+    },
+    {
+      "title": "Data Scientist (Analytics)", "company": "Flipkart", "company_type": "startup",
+      "location": "Bengaluru, India", "remote": false, "salary": "INR 22–38 LPA", "salary_min": 2200000,
+      "tags": ["python", "machine learning", "sql", "a/b testing", "data science"],
+      "apply_url": "https://www.flipkartcareers.com/",
+      "description": "Drive experimentation and modelling for e-commerce. Python, SQL, ML, and A/B testing. 3+ years of experience in data science."
+    },
+    {
+      "title": "Java Backend Developer", "company": "TCS", "company_type": "enterprise",
+      "location": "Chennai, India", "remote": false, "salary": "INR 8–14 LPA", "salary_min": 800000,
+      "tags": ["java", "spring", "microservices", "sql"],
+      "apply_url": "https://www.tcs.com/careers",
+      "description": "Develop enterprise applications in Java and Spring. Microservices and SQL databases. 2+ years of experience."
+    },
+    {
+      "title": "Cybersecurity Analyst", "company": "IBM", "company_type": "enterprise",
+      "location": "Remote (India)", "remote": true, "salary": "INR 14–24 LPA", "salary_min": 1400000,
+      "tags": ["cybersecurity", "network security", "penetration testing", "iam"],
+      "apply_url": "https://www.ibm.com/careers/",
+      "description": "Defend enterprise systems. Threat detection, network security, IAM, and incident response. 3+ years of experience in cybersecurity."
+    },
+    {
+      "title": "AI Research Engineer", "company": "OpenAI", "company_type": "startup",
+      "location": "Remote (US)", "remote": true, "salary": "USD 250,000–400,000 / yr", "salary_min": 250000,
+      "tags": ["deep learning", "large language models", "pytorch", "python", "machine learning"],
+      "apply_url": "https://openai.com/careers/search/",
+      "description": "Advance frontier AI. Deep learning research, LLMs, and large-scale training in PyTorch. 5+ years of experience with machine learning."
+    }
+  ]
+}
