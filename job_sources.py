@@ -20,6 +20,7 @@ sources fail the caller falls back to the bundled snapshot.
 """
 
 import json
+import os
 import re
 import urllib.parse
 import urllib.request
@@ -235,14 +236,95 @@ class JobicySource(Source):
         return out
 
 
+class AdzunaSource(Source):
+    """Adzuna — a job-search aggregator spanning ~20 countries, all sectors,
+    remote and onsite, with salary data. Needs a free app_id + app_key.
+
+    Unlike the key-less sources, this one only activates when the credentials
+    are present in the environment (ADZUNA_APP_ID / ADZUNA_APP_KEY), so nothing
+    breaks when they're absent. Country defaults to India ('in'); override with
+    ADZUNA_COUNTRY.
+
+    https://developer.adzuna.com/
+    """
+
+    name = "adzuna"
+    URL = "https://api.adzuna.com/v1/api/jobs/{country}/search/1"
+    # Currency label per Adzuna country code (for a readable salary string).
+    _CURRENCY = {"in": "INR", "gb": "GBP", "us": "USD", "au": "AUD",
+                 "ca": "CAD", "de": "EUR", "fr": "EUR", "sg": "SGD",
+                 "za": "ZAR", "nz": "NZD"}
+
+    def __init__(self, app_id, app_key, country="in"):
+        self.app_id = app_id
+        self.app_key = app_key
+        self.country = (country or "in").lower()
+        self.enabled = bool(app_id and app_key)
+
+    def search(self, query, limit=50):
+        if not self.enabled:
+            return []
+        params = {
+            "app_id": self.app_id,
+            "app_key": self.app_key,
+            "results_per_page": min(limit, 50),
+            "what": query or "",
+            "content-type": "application/json",
+        }
+        url = (self.URL.format(country=self.country) + "?"
+               + urllib.parse.urlencode(params))
+        try:
+            data = _get_json(url)
+        except Exception:
+            return []
+        cur = self._CURRENCY.get(self.country, "")
+        out = []
+        for j in (data or {}).get("results", [])[:limit]:
+            smin = j.get("salary_min")
+            salary = None
+            if smin and not j.get("salary_is_predicted") in ("1", 1, True):
+                smax = j.get("salary_max")
+                salary = (f"{cur} {int(smin):,}"
+                          + (f"–{int(smax):,}" if smax and smax != smin else "")
+                          + " / yr").strip()
+            loc = (j.get("location") or {}).get("display_name", "")
+            desc = j.get("description", "")
+            remote = "remote" in (loc + " " + desc).lower()
+            cat = ((j.get("category") or {}).get("label", ""))
+            out.append(self._job(
+                ext_id=j.get("id", j.get("redirect_url", "")),
+                title=j.get("title"),
+                company=(j.get("company") or {}).get("display_name"),
+                apply_url=j.get("redirect_url"),
+                location=loc,
+                remote=remote,
+                salary=salary,
+                salary_min=int(smin) if smin else None,
+                tags=[t for t in [cat, j.get("contract_time"),
+                                  j.get("contract_type")] if t],
+                description=desc,
+                posted=j.get("created", ""),
+            ))
+        return out
+
+
 def build_default_sources():
     """The set of sources the aggregator crawls by default.
 
-    All three are free and require no API key. To add a new provider (including
-    a compliant crawler for a site that allows it), subclass `Source`, implement
-    `search`, and append an instance here.
+    Remotive / Jobicy / Arbeitnow are free and need no key. Adzuna is added
+    automatically when ADZUNA_APP_ID and ADZUNA_APP_KEY are set in the
+    environment — it broadens coverage to Indian + onsite jobs across all
+    sectors, with salary data. To add another provider (including a compliant
+    crawler for a site that allows it), subclass `Source`, implement `search`,
+    and append an instance here.
     """
-    return [RemotiveSource(), JobicySource(), ArbeitnowSource()]
+    sources = [RemotiveSource(), JobicySource(), ArbeitnowSource()]
+    app_id = os.environ.get("ADZUNA_APP_ID")
+    app_key = os.environ.get("ADZUNA_APP_KEY")
+    if app_id and app_key:
+        sources.insert(0, AdzunaSource(
+            app_id, app_key, country=os.environ.get("ADZUNA_COUNTRY", "in")))
+    return sources
 
 
 class JobAggregator:

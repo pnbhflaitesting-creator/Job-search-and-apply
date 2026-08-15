@@ -14,6 +14,14 @@ import json
 from flask import Flask, jsonify, render_template, request, send_file
 import io
 
+# Load a local .env (Adzuna keys etc.) if python-dotenv is installed. Optional —
+# the app runs fine without it; env vars can also be exported directly.
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 from job_service import JobService, COMPANY_TYPE_LABELS
 from excel_export import build_workbook
 import resume_parser

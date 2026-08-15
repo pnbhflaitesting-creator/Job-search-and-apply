@@ -36,11 +36,12 @@ The answer is shown as scored cards **and** read back to you.
 Jobs are **aggregated live** from free, **key-less** sources that *permit*
 programmatic access:
 
-| Source | Notes |
-|---|---|
-| [Remotive](https://remotive.com/) | Remote jobs, server-side search |
-| [Jobicy](https://jobicy.com/) | Remote jobs, includes salary fields |
-| [Arbeitnow](https://www.arbeitnow.com/) | Remote + onsite, Europe-heavy |
+| Source | Key? | Notes |
+|---|---|---|
+| [Remotive](https://remotive.com/) | none | Remote jobs, server-side search |
+| [Jobicy](https://jobicy.com/) | none | Remote jobs, includes salary fields |
+| [Arbeitnow](https://www.arbeitnow.com/) | none | Remote + onsite, Europe-heavy |
+| [Adzuna](https://developer.adzuna.com/) | free key | ~20 countries incl. **India**, all sectors, **onsite + remote**, salary data. Off unless keys are set (see below). |
 
 A crawler pointed at **LinkedIn / Indeed / Naukri** is deliberately **not**
 included: those sites forbid scraping in their Terms, sit behind login walls and
@@ -87,6 +88,21 @@ python app.py
 
 Open **http://localhost:5000** in Chrome or Edge, tap the 🎤 mic, and describe
 the job you want. (Microphone access requires `localhost` or HTTPS — both fine.)
+
+### Enable Adzuna (optional, recommended for India / onsite jobs)
+
+The three default sources need no setup but skew remote/tech. To also pull
+**Indian and onsite jobs across all sectors, with salary data**, add free
+Adzuna credentials from [developer.adzuna.com](https://developer.adzuna.com/):
+
+```bash
+cp .env.example .env      # then edit .env and paste your app_id + app_key
+```
+
+`.env` is git-ignored, so your keys never get committed. The Adzuna source
+switches on automatically when the keys are present (`ADZUNA_COUNTRY` defaults to
+`in` for India) — check `GET /api/health` to confirm it's listed under
+`sources`. No keys? The app just uses the other sources.
 
 ---
 
